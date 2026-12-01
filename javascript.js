@@ -192,22 +192,6 @@ for (let item in array) {
 */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 //Prompt button
 /*
 newBook.addEventListener("click", () => {
@@ -300,10 +284,6 @@ if (title.value !== "" && author.value !== "" && pages.value !== "") {
   console.log(myLibrary);
   console.log(`book = ${book.id}`);
 
-  function changeReadStatus(value) {
-    book.read = value;
-  }
-
   const content = document.createElement("div");
   content.classList.add("content");
   document.body.appendChild(content);
@@ -346,6 +326,8 @@ if (title.value !== "" && author.value !== "" && pages.value !== "") {
   })
 
 
+
+  
   let readStatus = document.createElement("button");
   readStatus.classList.add("readStatus");
   readStatus.textContent = "Read status"
@@ -369,6 +351,18 @@ if (title.value !== "" && author.value !== "" && pages.value !== "") {
   closeButton.src = "close-x-svgrepo-com(1).svg";
   headerDiv.appendChild(closeButton);
 
+  Book.prototype.changeReadStatus = function (value) {
+    content.appendChild(titleCreate);
+    content.appendChild(authorCreate);
+    content.appendChild(pagesCreate);
+    readCreate.textContent = `Read: ${value}`;
+    content.appendChild(readCreate);
+    content.appendChild(buttonDiv);
+    document.body.removeChild(backGround);
+    backGround.removeChild(readStatusChange);
+    this.read = value;
+};
+
   let buttonDivReadStatus = document.createElement("div");
   buttonDivReadStatus.classList.add("buttonDivReadStatus");
   readStatusChange.appendChild(buttonDivReadStatus);
@@ -381,16 +375,7 @@ if (title.value !== "" && author.value !== "" && pages.value !== "") {
   buttonDivReadStatus.appendChild(yesButton);
   yesButton.addEventListener("click", () => {
 
-  changeReadStatus(yesButton.textContent);
-  content.appendChild(titleCreate);
-  content.appendChild(authorCreate);
-  content.appendChild(pagesCreate);
-  readCreate.textContent = `Read: ${yesButton.textContent}`;
-  content.appendChild(readCreate);
-  content.appendChild(buttonDiv);
-  document.body.removeChild(backGround);
-  backGround.removeChild(readStatusChange);
-  console.log(myLibrary);
+  book.changeReadStatus(yesButton.textContent);
 
   })
 
@@ -402,16 +387,8 @@ if (title.value !== "" && author.value !== "" && pages.value !== "") {
   buttonDivReadStatus.appendChild(noButton);
   noButton.addEventListener("click", () => {
 
-    changeReadStatus(noButton.textContent);
-    content.appendChild(titleCreate);
-    content.appendChild(authorCreate);
-    content.appendChild(pagesCreate);
-    readCreate.textContent = `Read: ${noButton.textContent}`;
-    content.appendChild(readCreate);
-    content.appendChild(buttonDiv);
-    document.body.removeChild(backGround);
-    backGround.removeChild(readStatusChange);
-  
+    book.changeReadStatus(noButton.textContent);
+
     })
 
   let currentlyReading = document.createElement("button");
@@ -421,15 +398,9 @@ if (title.value !== "" && author.value !== "" && pages.value !== "") {
   currentlyReading.style.zIndex = 1000;
   buttonDivReadStatus.appendChild(currentlyReading);
   currentlyReading.addEventListener("click", () => {
-    changeReadStatus(currentlyReading.textContent);
-    content.appendChild(titleCreate);
-    content.appendChild(authorCreate);
-    content.appendChild(pagesCreate);
-    readCreate.textContent = `Read: ${currentlyReading.textContent}`;
-    content.appendChild(readCreate);
-    content.appendChild(buttonDiv);
-    document.body.removeChild(backGround);
-    backGround.removeChild(readStatusChange);
+
+    book.changeReadStatus(currentlyReading.textContent);
+
     });
 
   let wantToRead = document.createElement("button");
@@ -439,23 +410,17 @@ if (title.value !== "" && author.value !== "" && pages.value !== "") {
   wantToRead.style.zIndex = 1000;
   buttonDivReadStatus.appendChild(wantToRead);
   wantToRead.addEventListener("click", () => {
-    changeReadStatus(wantToRead.textContent);
-    content.appendChild(titleCreate);
-    content.appendChild(authorCreate);
-    content.appendChild(pagesCreate);
-    readCreate.textContent = `Read: ${wantToRead.textContent}`;
-    content.appendChild(readCreate);
-    content.appendChild(buttonDiv);
-    document.body.removeChild(backGround);
-    backGround.removeChild(readStatusChange);
+
+    book.changeReadStatus(wantToRead.textContent);  
+
     });
+ 
 
   closeButton.addEventListener("click", () => {
     document.body.removeChild(backGround);
     backGround.removeChild(readStatusChange);
   })
   })
-
 
 //Clears form values
 title.value = null;
