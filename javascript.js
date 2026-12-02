@@ -1,23 +1,3 @@
-
-/*
-const myLibrary = [];
-
-function Book(title, author, pages, read) {
-  this.title = title;
-  this.author = author;
-  this.pages= pages;
-  this.read = read;
-  this.id = crypto.randomUUID();
-}
-
-function addBookToLibrary(title, author, pages, read) {
-  myLibrary.push(new Book(title, author, pages, read));
-}
-*/
-
-
-
-
 /*
 addBookToLibrary("Go, Dog. Go!", "P.D. Eastman", 64, "Yes");
 addBookToLibrary("Holes", "Louis Sachar", 233, "Yes");
@@ -269,6 +249,11 @@ function addBookToLibrary(title, author, pages, read) {
 }
 
 
+let container = document.querySelector(".container");
+let sidebar = document.querySelector(".sidebar");
+let main = document.querySelector(".main");
+let mainBookContainer = document.querySelector(".mainBookContainer");
+
 newBook.addEventListener("click", (event) => {
   
   let title = document.querySelector("#title");
@@ -284,9 +269,12 @@ if (title.value !== "" && author.value !== "" && pages.value !== "") {
   console.log(myLibrary);
   console.log(`book = ${book.id}`);
 
+
+
+
   const content = document.createElement("div");
   content.classList.add("content");
-  document.body.appendChild(content);
+  mainBookContainer.appendChild(content);
   
   let titleCreate = document.createElement("p");
   titleCreate.textContent = `Title: ${title.value}`
@@ -429,3 +417,5 @@ pages.value = null;
 read.checked = null;
 }
 })
+
+
