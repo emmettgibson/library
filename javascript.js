@@ -277,7 +277,7 @@ if (title.value !== "" && author.value !== "" && pages.value !== "") {
   mainBookContainer.appendChild(content);
   
   let titleCreate = document.createElement("p");
-  titleCreate.textContent = `Title: ${title.value}`
+  titleCreate.textContent = `Title: "${title.value}"`
   content.appendChild(titleCreate);
   
   let authorCreate = document.createElement("p");
