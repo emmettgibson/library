@@ -491,7 +491,7 @@ if (title.value !== "" && author.value !== "" && pages.value !== "") {
   let readStatus = document.createElement("button");
   readStatus.classList.add("readStatus");
   readStatus.textContent = "Change read status"
-  readStatus.style.marginRight = "4px";
+  readStatus.style.marginRight = "8px";
   statusCreate.append(readStatus);
 
   let deleteBook = document.createElement("button");
@@ -524,7 +524,10 @@ if (title.value !== "" && author.value !== "" && pages.value !== "") {
     tr.appendChild(authorCreate);
     tr.appendChild(pagesCreate);
     readCreate.textContent = `${value}`;
+    tr.appendChild(readCreate);
     tr.appendChild(statusCreate);
+    statusCreate.appendChild(readStatus);
+    statusCreate.appendChild(deleteBook);
     document.body.removeChild(backGround);
     backGround.removeChild(readStatusChange);
     this.read = value;
